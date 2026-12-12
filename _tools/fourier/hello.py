@@ -121,9 +121,11 @@ def render(canvas, trace, chain, grid_step=50):
 
     # the vectors, tip to tail; longer vectors get thicker shafts and bigger
     # filled arrowheads. Drawn smallest first, so the big ones stay on top.
+    # The first vector, c_0, never rotates (it's the offset from the origin
+    # to the shape's centre), so it isn't drawn.
     x, y = canvas.px(chain)
     unit = canvas.w / 660 * SS              # 1 px of the post GIF, at this size
-    for i in reversed(range(len(chain) - 1)):
+    for i in reversed(range(1, len(chain) - 1)):
         ax, ay, bx, by = x[i], y[i], x[i + 1], y[i + 1]
         L = np.hypot(bx - ax, by - ay)
         if L < 0.6 * SS:
