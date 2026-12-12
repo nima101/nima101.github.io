@@ -46,16 +46,32 @@ urls:
 
 url: "https://nima101.github.io"
 baseurl: ""
-paginate: 40
-per_page: 40
-paginate_path: "/page/:num/"
 
 markdown: kramdown
 highlighter: rouge
 
 plugins:
-  - jekyll-paginate
   - jekyll-gist
+
+# Home page: posts are grouped into these topics (set `topic:` in each post's front matter).
+topics:
+  - id: algorithms
+    name: Algorithms & Puzzles
+    short: Algorithms
+  - id: math
+    name: Math & Visualizations
+    short: Math
+  - id: systems
+    name: Systems
+    short: Systems
+  - id: ads
+    name: Ads & Optimization
+    short: Ads
+
+# Post shown in the home page hero, by slug (file name without the date). Only the first is used.
+featured: [fourier_vis]
+
+exclude: [_tools, venv, .idea, cat.sh, post.sh, README.md, LICENSE, Gemfile, Gemfile.lock, vendor, node_modules]
 
 compress_html:
   clippings: all

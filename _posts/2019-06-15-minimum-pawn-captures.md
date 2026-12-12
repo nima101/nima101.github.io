@@ -3,6 +3,9 @@ layout: post
 title: "Minimum Pawn Captures"
 date:  2019-06-15 23:33:04 +0700
 categories: [problems, graph-theory, bipartite-matching, game-theory, grundy-numbers]
+image: /static/img/covers/minimum-pawn-captures.jpg
+description: "Resolve every pawn threat on a chessboard with a sequence of captures, via game theory and bipartite matching."
+topic: algorithms
 ---
 
 ### Problem [**ADAPWN**][problem-link]

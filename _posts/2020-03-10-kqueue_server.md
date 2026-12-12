@@ -3,6 +3,10 @@ layout: post
 title: "Streaming Server Using Kqueue"
 date:  2020-03-10 22:09:33 +0700
 categories: [C, kqueue, streaming, server, network, learning, linux, kernel]
+image: /static/img/covers/kqueue_server.jpg
+video: /static/img/covers/kqueue_server.mp4
+description: "A bidirectional streaming TCP server in about 100 lines of C, using nothing but kqueue."
+topic: systems
 ---
 
 I worked on this small project to better understand how [kqueue][kqueue] works. Let's implement a bidirectional streaming server using kqueue only in 100 lines (in C)!

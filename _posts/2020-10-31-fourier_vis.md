@@ -3,6 +3,11 @@ layout: post
 title: "Complex Fourier Visualization"
 date:  2020-10-31 17:53:34 +0700
 categories: [fourier, math, julia]
+image: /static/img/covers/fourier_vis.jpg
+video: /static/img/covers/fourier_vis.mp4
+description: "Hundreds of rotating vectors, added tip to tail, drawing any 2D shape: complex Fourier series in Julia."
+topic: math
+hide_cover: true
 ---
 
 ### Motivation

@@ -3,6 +3,9 @@ layout: post
 title: "Hamiltonian Path (Special Case)"
 date:  2019-04-01 22:11:25 +0700
 categories: [graph-theory, sort, problems]
+image: /static/img/covers/hamil-path-over-cities.jpg
+description: "A Hamiltonian path problem that is NP-hard in general, but easy once you sort the cities."
+topic: algorithms
 ---
 
 ### Problem [**TRVLCHEF**][problem-link]

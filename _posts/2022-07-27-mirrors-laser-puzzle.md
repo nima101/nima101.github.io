@@ -3,6 +3,10 @@ layout: post
 title: "Mirrors and Laser Puzzle"
 date:  2022-07-27 00:03:05 +0700
 categories: [puzzle, javascript, simulation]
+image: /static/img/covers/mirrors-laser-puzzle.png
+description: "You're in a room of mirrors and someone fires a laser at you. How many blockers do you need to be safe?"
+topic: math
+hide_cover: true
 ---
 
 
@@ -12,7 +16,7 @@ You are a single point in a square room and all the walls are mirrors. Someone i
 
 <br/>
 
-![laser]{:height="30%" width="30%" .center-image}
+![A square room with mirrored walls: laser paths from S bounce off the walls toward T, and one path is stopped by a blocker](/static/img/laser-puzzle/mirrors.svg){:width="60%" .center-image}
 
 
 <br/>
@@ -42,5 +46,4 @@ Here is a simulation I made with a few lines of html, js and css:
 
 <br/>
 
-[laser]: {{ site.url }}/static/img/laser-puzzle/laser.png
 

@@ -3,6 +3,9 @@ layout: post
 title: "Static Site, Persistent State"
 date:  2025-11-29 00:07:07 +0700
 categories: []
+image: /static/img/covers/persistent_state.png
+description: "A shared checkbox grid on a static site, persisted for free in GitHub Discussions reactions."
+topic: systems
 ---
 
 <br/>

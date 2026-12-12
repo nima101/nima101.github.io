@@ -1,99 +1,89 @@
 ---
 layout: default
 ---
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-<script type="text/javascript" id="MathJax-script" async
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{% assign topic = site.topics | where: "id", page.topic | first %}
+{% assign words = page.content | number_of_words %}
 
-<!--<script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>-->
-<header class="post-header">
-  <h1 class="post-title">{{ page.title }}</h1>
-</header>
+<article class="article">
+  <header class="article__header wrap wrap--narrow">
+    <div class="article__meta">
+      {% if topic %}<a class="topic topic--{{ page.topic }}" href="/?topic={{ page.topic }}#posts">{{ topic.name }}</a>{% endif %}
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span>&middot; {{ words | divided_by: 220 | at_least: 1 }} min read</span>
+    </div>
+    <h1 class="article__title">{{ page.title }}</h1>
+    {% if page.description %}<p class="article__lede">{{ page.description }}</p>{% endif %}
+  </header>
 
-<span class="time">{{ page.date | date_to_string }}</span>
-{% if page.categories %}
-<span class="categories">
-  &raquo; {% for category in page.categories %}<a
-    href="/category/{{ category }}">{{ category }}</a>{% if forloop.last == false %}, {% endif %}{% endfor %}
-</span>
+  {% if page.image and page.hide_cover != true %}
+    <figure class="article__cover wrap wrap--narrow">
+      <img src="{{ page.image }}" alt="" width="960" height="600">
+    </figure>
+  {% endif %}
+
+  <div class="content wrap wrap--narrow">
+    <div class="post">{{ content }}</div>
+
+    <footer class="article__end">
+      <div class="end-row">
+        {% if page.categories.size > 0 %}
+          <div class="tags">
+            {% for category in page.categories %}<a class="tag" href="/category/{{ category | downcase }}">#{{ category }}</a>{% endfor %}
+          </div>
+        {% endif %}
+        {% include share-page.html %}
+      </div>
+    </footer>
+  </div>
+</article>
+
+{% comment %} Related: other posts in the same topic. {% endcomment %}
+{% assign related = "" | split: "" %}
+{% for post in site.posts %}
+  {% if post.url != page.url and post.hidden != true and post.topic == page.topic %}
+    {% assign related = related | push: post %}
+  {% endif %}
+{% endfor %}
+{% if related.size > 0 %}
+<section class="related wrap wrap--narrow">
+  <h2 class="section-title">More in {{ topic.name | default: "this topic" }}</h2>
+  <div class="grid grid--compact">
+    {% for post in related limit: 3 %}
+      {% include post-card.html post=post variant="compact" %}
+    {% endfor %}
+  </div>
+</section>
 {% endif %}
 
-<div class="content">
-  <div class="post">{{ content }}</div>
-  {% include share-page.html %}
-</div>
-
-{% assign hasSimilar = '' %}
-{% for post in site.posts  %}
-{% assign postHasSimilar = false %}
-{% for tag in post.categories %}
-{% for thisTag in page.categories %}
-{% if postHasSimilar == false and hasSimilar.size < 6 and post != page and tag == thisTag %}
-{% if hasSimilar.size == 0 %}
-<div class="panel-body">
-  <h4>Related Posts</h4>
-  <ul>
-    {% endif %}
-    <li class="relatedPost">
-      <a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a>
-      {% if post.categories %}
-      (Categories: {% for category in post.categories %}<a
-        href="/category/{{ category }}">{{ category }}</a>{% if forloop.last == false %}, {% endif %}{% endfor %})
-      {% endif %}
-    </li>
-    {% capture hasSimilar %}{{ hasSimilar }}*{% endcapture %}
-    {% assign postHasSimilar = true %}
-    {% endif %}
-    {% endfor %}
-    {% endfor %}
-    {% endfor %}
-    {% if hasSimilar.size > 0 %}
-  </ul>
-</div>
-{% endif %}
-
-<div class="PageNavigation">
+<nav class="pager wrap wrap--narrow" aria-label="Older and newer posts">
   {% if page.previous.url %}
-  <a class="prev" href="{{ page.previous.url }}">&laquo; {{ page.previous.title }}</a>
-  {% endif %}
+    <a class="pager__item" href="{{ page.previous.url }}"><span>&larr; Older</span><strong>{{ page.previous.title }}</strong></a>
+  {% else %}<span></span>{% endif %}
   {% if page.next.url %}
-  <a class="next" href="{{ page.next.url }}">{{ page.next.title }} &raquo;</a>
+    <a class="pager__item pager__item--next" href="{{ page.next.url }}"><span>Newer &rarr;</span><strong>{{ page.next.title }}</strong></a>
   {% endif %}
-</div>
+</nav>
 
-<script src="https://giscus.app/client.js"
-        data-repo="nima101/blog-comments"
-        data-repo-id="R_kgDOP-AWdg"
-        data-category="General"
-        data-category-id="DIC_kwDOP-AWds4CwXHi"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="light"
-        data-lang="en"
-        crossorigin="anonymous"
-        async>
-</script>
-
-<!--
-<div class="disqus-comments">
-  <div id="disqus_thread"></div>
-  <script type="text/javascript">
-    /* <![CDATA[ */
-    var disqus_shortname = "{{ site.disqus_shortname }}";
-    var disqus_identifier = "{{ site.url }}_{{ page.title }}";
-    var disqus_title = "{{ page.title }}";
-
-    /* * * DON'T EDIT BELOW THIS LINE * * */
-    (function () {
-      var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
-      dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-      (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-    })();
-    /* ]]> */
+<section id="comments" class="comments wrap wrap--narrow" aria-labelledby="comments-title">
+  <div class="comments__head">
+    <h2 id="comments-title" class="comments__title">Comments<span class="comments__count" data-comment-count hidden></span></h2>
+    <span class="comments__hint">React or comment with your GitHub account</span>
+  </div>
+  <script src="https://giscus.app/client.js"
+          data-repo="nima101/blog-comments"
+          data-repo-id="R_kgDOP-AWdg"
+          data-category="General"
+          data-category-id="DIC_kwDOP-AWds4CwXHi"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="1"
+          data-input-position="top"
+          data-theme="{% if jekyll.environment == 'production' %}{{ '/static/css/giscus.css' | absolute_url }}{% else %}light{% endif %}"
+          data-lang="en"
+          crossorigin="anonymous"
+          async>
   </script>
-</div>
--->
+</section>

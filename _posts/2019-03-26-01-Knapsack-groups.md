@@ -3,6 +3,9 @@ layout: post
 title: "0/1 Knapsack (with groups)"
 date:  2019-03-22 04:04:23 +0700
 categories: [problems, dp, knapsack, codechef]
+image: /static/img/covers/01-Knapsack-groups.png
+description: "Buy songs one by one or whole albums at a discount: a 0/1 knapsack twist where items come in groups."
+topic: algorithms
 ---
 
 ### Problem: [**SONGSHOP**][problem-link]

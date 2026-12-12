@@ -3,6 +3,9 @@ layout: post
 title: "The Theory Behind Auction and Pacing"
 date:  2024-08-19 23:31:11 +0700
 categories: [ads, optimization, auction, pacing, learning, math]
+image: /static/img/covers/auction_pacing.jpg
+description: "Deriving auctions and budget pacing from first principles as a constrained optimization problem."
+topic: ads
 ---
 
 <br/>

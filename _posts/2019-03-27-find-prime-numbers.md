@@ -3,6 +3,9 @@ layout: post
 title: "Find all prime numbers up to N"
 date:  2019-03-27 22:15:02 +0700
 categories: [prime, algorithm]
+image: /static/img/covers/find-prime-numbers.png
+description: "From trial division to the Sieve of Eratosthenes, and why a linear-time sieve does even better."
+topic: algorithms
 ---
 
 ### Problem

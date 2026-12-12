@@ -3,6 +3,9 @@ layout: post
 title: "Binary Indexed Tree (Fenwick Tree)"
 date:  2019-03-31 00:03:01 +0700
 categories: [algorithm, data-structure]
+image: /static/img/covers/binary-indexed-tree.jpg
+description: "Range sums with O(log n) updates, built on one neat bit trick: i & -i."
+topic: algorithms
 ---
 
 ## Introduction
