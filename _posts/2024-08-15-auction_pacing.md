@@ -123,7 +123,7 @@ those violations (via the lambda multipliers).
 In Lagrangian relaxation, we relax the constraints $$ g_i(x) \leq 0 $$  by incorporating them into the objective 
 function using Lagrange multipliers $$ \lambda_i \geq 0 $$. So, the Lagrangian function is defined as:
 
-$$ 
+$$
 \mathcal{L}(x, \lambda) = f(x) + \sum_{i=1}^{m} \lambda_i g_i(x)
 $$
 
@@ -183,7 +183,7 @@ optimum, which allows for the use of gradient ascent to solve it, regardless of 
 ## Auction and Pacing
 It's now time to solve the dual of the Lagrange:
 
-$$ 
+$$
 \begin{equation}
 \begin{aligned}
     & \max_{\lambda_i \geq 0} \min_{x} \mathcal{L}(x, \lambda) \\

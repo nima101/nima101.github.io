@@ -274,6 +274,11 @@ img, video { max-width: 100%; }
   .pager { grid-template-columns: 1fr; }
   .pager__item--next { grid-column: auto; text-align: left; }
   .jsfiddle-sierpinski iframe { width: 100%; height: 420px; }
+  .article__header { padding-top: 36px; }
+  .article__meta { font-size: 13px; gap: 4px 10px; }
+  .post h2 { font-size: 25px; margin-top: 1.5em; }
+  .post hr { margin: 1.8em 0; }
+  .post mjx-container[display="true"] { font-size: 92%; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }

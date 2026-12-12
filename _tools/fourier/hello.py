@@ -42,7 +42,7 @@ TRACE = (226, 104, 64)
 ARROW = (46, 160, 67)
 GRID = (236, 238, 242)
 AXIS = (196, 200, 208)
-ORBIT = (218, 221, 227)  # circles traced by the arrow tips
+ORBIT = (198, 202, 210)  # circles traced by the arrow tips
 
 
 # ---- input curve -------------------------------------------------------------

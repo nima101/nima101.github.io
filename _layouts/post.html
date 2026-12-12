@@ -10,7 +10,7 @@ layout: default
   <header class="article__header wrap wrap--narrow">
     <div class="article__meta">
       {% if topic %}<a class="topic topic--{{ page.topic }}" href="/?topic={{ page.topic }}#posts">{{ topic.name }}</a>{% endif %}
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
       <span>&middot; {{ words | divided_by: 220 | at_least: 1 }} min read</span>
     </div>
     <h1 class="article__title">{{ page.title }}</h1>
