@@ -42,6 +42,7 @@ TRACE = (226, 104, 64)
 ARROW = (46, 160, 67)
 GRID = (236, 238, 242)
 AXIS = (196, 200, 208)
+ORBIT = (206, 210, 216)  # path of the first arrow's tip
 
 
 # ---- input curve -------------------------------------------------------------
@@ -113,6 +114,13 @@ def render(canvas, trace, chain, grid_step=50):
                        canvas.cy + span_y + grid_step, grid_step):
         _, y = canvas.px(complex(0, g))
         d.line([(0, y), (W, y)], fill=AXIS if g == 0 else GRID, width=SS)
+
+    # the circle the first arrow's tip travels on
+    seg = np.abs(np.diff(chain))
+    i = int(np.argmax(seg > 0))              # first non-zero arrow (c_0 is zeroed)
+    r = seg[i] * canvas.k * SS
+    ox, oy = canvas.px(chain[i])
+    d.ellipse([ox - r, oy - r, ox + r, oy + r], outline=ORBIT, width=int(1.3 * SS))
 
     # the drawn curve so far
     if len(trace) > 1:
