@@ -79,13 +79,12 @@ $$
 
 In our optimization formulation, note that $$x_{ij}$$ represents the ad/opportunity allocation where $$1$$ means we 
 show ad $$i$$ in opportunity $$j$$ and $$0$$ means we don't show the ad. Now, let's see how we can find the optimal 
-values for $$x_ij$$ to not violate any of the constraints while minimizing the objective function. 
+values for $$x_{ij}$$ to not violate any of the constraints while minimizing the objective function. 
 
 
 ### The Lagrange Method
 
-A widely used approach to solving constrained optimization problems is the [Lagrange method](https://en.wikipedia.
-org/wiki/Lagrange_multiplier), which identifies points where the gradient of the constraint is parallel to the 
+A widely used approach to solving constrained optimization problems is the [Lagrange method](https://en.wikipedia.org/wiki/Lagrange_multiplier), which identifies points where the gradient of the constraint is parallel to the 
 gradient of the objective function. Take a look at this video [Utility Maximization with Lagrange Method](https://www.youtube.com/watch?v=jcXTwvmdvIY) to better understand how it works on a simple example.
 
 
@@ -131,7 +130,7 @@ $$
 Let's see what happens if we try to maximize the Lagrange function:
 
 $$
-\max_{\lambda_i \geq 1} \mathcal{L(x, \lambda)} =
+\max_{\lambda_i \geq 0} \mathcal{L(x, \lambda)} =
 \left\{
 \begin{array}{ll}
 f(x) & \text{if } \, \, \forall i \, g_i(x) \leq 0, \\
@@ -171,9 +170,6 @@ The real power of the Dual of Lagrange is (from [Convex Optimization by Boyd](ht
 
 <p style="text-align: center; font-size: 16px;"><b><i>Since the dual function is the point-wise infimum of a family 
 of affine functions of (λ, ν), it is concave, even when the problem (5.1) is not convex.</i></b></p>
-
-Since the dual function is the point-wise infimum of a family of affine functions of (λ, ν), 
-it is concave, even when the problem (5.1) is not convex.
 
 This is very important because the dual form of the Lagrange problem is always concave, ensuring a unique global 
 optimum, which allows for the use of gradient ascent to solve it, regardless of the original problem’s properties 

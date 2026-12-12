@@ -90,23 +90,13 @@ for i in range(2, n + 1):
 
 #### Correctness
 
-Suppose we arrive at a composite number `C` and `p` is the smallest prime factor in `C`. `C` is uniquely represented as: `C = p * X` for some number `X > 1`. Since `p` is the smallest prime factor in `C`, `p` is also smaller or equal to the smallest prime factor in `X`. This means we should have marked `C` when we arrived at `X` **<sup>**1**</sup>. 
+Suppose we arrive at a composite number `C` and `p` is the smallest prime factor in `C`. `C` is uniquely represented as: `C = p * X` for some number `X > 1`. Since `p` is the smallest prime factor in `C`, `p` is also smaller or equal to the smallest prime factor in `X`. This means we should have marked `C` when we arrived at `X`<sup>**1**</sup>. 
 
 <sup>**1**</sup> Remember that for each number `X` we mark all composites `p * X` for primes `p` smaller than or equal to the smallest prime factor in `X`.
 
 #### Complexity
 
 Every composite number `x` is uniquely represented as `x = lp[x] * y`. So, it will be visited from only one number `y`. And prime numbers will not be visited from any other number. So, in total we have `|composites|` visits + `n` for iterating over all numbers. In total: `O(n)`.
-
-**Base Case:** For `i = 2`, `lp[i]` is zero, so we figure `2` is a prime and we set `lp[2] = 2`.
-
-**Invariant:** For all numbers `i` up to `k`, 
-
-#### Correctness (OLD
-
-We can use proof by contradiction to prove we will always mark a composite number before arriving at it. 
-
-Suppose not. Assume a **composite** number `C` is not marked when we arrive at it. we know that `C = lp[C] * X` for some `1 < X < C` and `lp[C]` is always prime. We also know that `lp[C]` is the smallest prime factor in `C`, so we know as well: `lp[C] <= lp[X]`. But this contradicts with the assumption of our algorithm since when we visited `X`, we should have marked `lp[C] * X` since `lp[C]` is a prime number less than or equal to the smallest prime factor of `X`.
 
 #### Prime factorization
 

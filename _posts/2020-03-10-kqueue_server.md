@@ -299,7 +299,7 @@ int main(int argc, char *argv[]) {
 
 <br/>
 
-Below is a demo where I run the server on the lift and 4 clients on the right.
+Below is a demo where I run the server on the left and 4 clients on the right.
 
 **Note:** For the client side, I use the linux utility [nc(netcat)][nc]. You can run `nc -l PORT` to listen on a port or run `nc HOST PORT` to connect to a server and send data (once connected, type your msg and press enter to send).
 

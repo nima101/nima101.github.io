@@ -60,7 +60,7 @@ cmp(i, j, k):
 
 One problem with this recursion formula is that we need to store the comparison between all possible pairs of suffixes at each (`k`) to use it in the next round (`2 * k`), which would make the algorithm slow. The trick to solve this efficiently is to sort them using the comparison function in `O(nlogn)`, and then for each `i < j`, using the sorted array `sa`, we know the suffix starting at `sa[i]` is less than or equal to the suffix starting at `sa[j]`. In order to distinguish between `<` and `=`, we run a bucketization that simply walks over the sorted array and finds chunks of equal suffixes. Later, we use the bucket array to compute `cmp(i, j, k / 2) = bucket[i] - bucket[j]`.
 
-For example, far `s = "banana"` and `k = 2`, sorting all suffixes using only their first 2 letters would be:
+For example, for `s = "banana"` and `k = 2`, sorting all suffixes using only their first 2 letters would be:
 
 ```
 [a-]

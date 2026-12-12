@@ -10,7 +10,7 @@ topic: algorithms
 
 ## Introduction
 
-Given an array `a` of `n` integers, we want to answer queries for sum of a range efficiently. For exmaple, for `a = [2, -1, 4, 3, -5, 9]`, `sum[2, 5) = 4 + 3 + (-5) = 2`.
+Given an array `a` of `n` integers, we want to answer queries for sum of a range efficiently. For example, for `a = [2, -1, 4, 3, -5, 9]`, `sum[2, 5) = 4 + 3 + (-5) = 2`.
 
 In order to solve this, we can compute the [Prefix Sum](https://en.wikipedia.org/wiki/Prefix_sum) of the array. Then any range becomes the difference between two prefix sums. Code:
 

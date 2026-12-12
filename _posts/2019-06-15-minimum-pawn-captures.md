@@ -62,7 +62,7 @@ There is a pretty elegant solution using grundy numbers (aka [Nimber][nimber-lin
 
 <br/>
 ### Graph Theory
-Imagine a graph where each pawn is a vertex and any pawn threatening another pawn is an edge between those two. The objective of this problem is to not have any threats left. Which means, for each edge `e = (p1, p2)` either `p1` or `p2` (or both) should be eliminated in such a way that minimum pawns are eliminated in total. This is basically minimum vertex cover, where we need to pick minimum number of vertices such that every edge is adjacent to least one picked vertex. While the [vertex cover][vertex-cover] problem in general is `NP-Complete`, it can be solved fairly efficiently on a bipartite graph using [Kőnig's Theorem][konigs-theorem]. This [page][visual-konigs] has a pretty good visual explanation of the theorem. Basically, the problem becomes finding the maximum matching on a bipartite graph. 
+Imagine a graph where each pawn is a vertex and any pawn threatening another pawn is an edge between those two. The objective of this problem is to not have any threats left. Which means, for each edge `e = (p1, p2)` either `p1` or `p2` (or both) should be eliminated in such a way that minimum pawns are eliminated in total. This is basically minimum vertex cover, where we need to pick minimum number of vertices such that every edge is adjacent to at least one picked vertex. While the [vertex cover][vertex-cover] problem in general is `NP-Complete`, it can be solved fairly efficiently on a bipartite graph using [Kőnig's Theorem][konigs-theorem]. This [page][visual-konigs] has a pretty good visual explanation of the theorem. Basically, the problem becomes finding the maximum matching on a bipartite graph. 
 
 <br/>
 #### Bi-partite Graph

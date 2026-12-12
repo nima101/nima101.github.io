@@ -59,7 +59,7 @@ You can see that `poll`'s api makes a lot more sense:
 int poll(struct pollfd fds[], nfds_t nfds, int timeout);
 {% endhighlight %}
 
-You pass in the list of fds you're interested in, in a sparse format, and `ndfs` is actually the number of fds you are interested in. Here's the structure of `pollfd`:
+You pass in the list of fds you're interested in, in a sparse format, and `nfds` is actually the number of fds you are interested in. Here's the structure of `pollfd`:
 
 {% highlight C %}
 struct pollfd {
@@ -125,7 +125,7 @@ if ((kq = kqueue()) == -1) {
 #### kevent system call
 We can use the `kevent(...)` system call to:
 1. add/modify/delete events on the queue
-2. wait/read occured events
+2. wait/read occurred events
 
 It also allows for setting a timeout but for now we put in `NULL` which means no timeout (wait indefinitely).
 
