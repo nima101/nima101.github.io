@@ -58,11 +58,10 @@ still sierpinski              $I/sierpinski.png              "$(fit 60 white)"
 still adsopt                  $I/adsopt1/optimal.png         "$(fit 40 white)"
 still auction_pacing          $I/optalloc/auction_pacing.png "$(fit 60 white)"
 still twosat                  $I/twosat/sccs.png             "$(fit 60 white)"
-still fourier_vis             $I/fourier/hello_600.gif       "$(fit 0 white)" 6.6
 still kqueue_server           $I/tcp_server.gif              "$(invert 'crop=iw*0.5:iw*0.3125:0:0,')" 30
 
 echo "Animated:"
-video fourier_vis   $I/fourier/hello_600.gif           "$(fit 0 white)" 0 6.7
+# fourier_vis: still and video come from _tools/fourier/hello.py (needs numpy + Pillow)
 video physics_sim   $I/physics_sim/spring_pendulum.gif "$(fit 0 white)" 0 10
 video kqueue_server $I/tcp_server.gif                  "$(invert 'crop=iw*0.5:iw*0.3125:0:0,')" 14 14
 
