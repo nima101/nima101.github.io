@@ -58,12 +58,13 @@ still dft                     $I/dft/s3b.png                 "$(fit 40 white)"
 still dec20a                  $I/dec20a/lca_tree.png         "$(fit 60 white)"
 still sierpinski              $I/sierpinski.png              "$(fit 60 white)"
 still auction_pacing          $I/optalloc/auction_pacing.png "$(fit 60 white)"
-still twosat                  $I/twosat/sccs.png             "$(fit 60 white)"
 still kqueue_server           $I/tcp_server.gif              "$(invert 'crop=iw*0.5:iw*0.3125:0:0,')" 30
 still adsopt                  $I/adsopt1/opt_anim.gif        "$(panel)" 1.5
 
 echo "Animated:"
 # fourier_vis: still and video come from _tools/fourier/hello.py (needs numpy + Pillow)
+# persistent_state video: _tools/covers/checkboxes_anim.py (needs Pillow)
+# twosat still and video: _tools/covers/twosat_anim.py (needs Pillow)
 video physics_sim   $I/physics_sim/spring_pendulum.gif "$(fit 0 white)" 0 10
 video kqueue_server $I/tcp_server.gif                  "$(invert 'crop=iw*0.5:iw*0.3125:0:0,')" 14 14
 video adsopt        $I/adsopt1/opt_anim.gif            "$(panel)" 0 5
