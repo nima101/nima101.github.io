@@ -49,7 +49,7 @@ Note that captures `7 6 L` and `6 5 R` cannot be reordered!
 
 <br/>
 ### Ideas
-First observation is to think of a capture as removal of a pawn. when pawn `p1` captures, pawn `p2`, it is equivalent of just removing pawn `p1`. However, if a pawn is not attacking another pawn, it cannot be removed (this made things a bit tricky at the end).
+First observation is to think of a capture as removal of a pawn. When pawn `p1` captures pawn `p2`, it is equivalent to just removing pawn `p1`. However, if a pawn is not attacking another pawn, it cannot be removed (this made things a bit tricky at the end).
 
 I tried a lot of heuristics, such as eliminating in certain order or going with the highest degree nodes first. But none worked and an example like this made me realize why picking the highest degree pawn is not the best choice: <br/>
 ![chessboard4]({{ site.url }}/static/img/chess-pawn-4.png){:height="30%" width="30%"}
