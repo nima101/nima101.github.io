@@ -52,13 +52,13 @@ still binary-indexed-tree     $I/BIT.png                     "$(fit 120 white)"
 still hamil-path-over-cities  $I/cities-tsp.png              "$(fit 80 white)"
 still rooks-on-chess-board    $I/chess-rooks.png             "$(fill)"
 still minimum-pawn-captures   $I/chess-pawn-1.png            "$(fill)"
-still tetration_fractal       $I/tetfrac/tet4.png            "$(keyblack)"
+# tetration_fractal still and video: _tools/covers/tetration_zoom.py (needs numpy, Pillow)
 still combination_parity      $I/flip-tri.png                "$(fill)"
 still dft                     $I/dft/s3b.png                 "$(fit 40 white)"
 still dec20a                  $I/dec20a/lca_tree.png         "$(fit 60 white)"
 # sierpinski still and video: _tools/covers/sierpinski_anim.py (needs numpy, Pillow)
-still auction_pacing          $I/optalloc/auction_pacing.png "$(fit 60 white)"
-still kqueue_server           $I/tcp_server.gif              "$(invert 'crop=iw*0.5:iw*0.3125:0:0,')" 30
+# auction_pacing still and video: _tools/covers/auction_pacing_anim.py (needs Pillow)
+# kqueue_server still and video: _tools/covers/chat_anim.py (needs Pillow)
 still adsopt                  $I/adsopt1/opt_anim.gif        "$(panel)" 1.5
 
 echo "Animated:"
@@ -66,7 +66,6 @@ echo "Animated:"
 # persistent_state video: _tools/covers/checkboxes_anim.py (needs Pillow)
 # twosat still and video: _tools/covers/twosat_anim.py (needs Pillow)
 video physics_sim   $I/physics_sim/spring_pendulum.gif "$(fit 0 white)" 0 10
-video kqueue_server $I/tcp_server.gif                  "$(invert 'crop=iw*0.5:iw*0.3125:0:0,')" 14 14
 video adsopt        $I/adsopt1/opt_anim.gif            "$(panel)" 0 5
 
 rm -rf "$TMP"

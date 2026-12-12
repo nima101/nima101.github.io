@@ -353,11 +353,11 @@ COVERS = {
     "suffix-arrays": suffix_array,
     "io_multiplexing": io_multiplexing,
     "mahonian": mahonian,
-    "fibo": fibonacci,
+    # fibo: now _tools/covers/fibo_anim.py (animated; same drawing)
     "01-Knapsack-groups": knapsack,
     "persistent_state": checkboxes,
     "physics_sim": spring_pendulum,
-    "mirrors-laser-puzzle": mirrors,
+    # mirrors-laser-puzzle: now _tools/covers/mirrors_anim.py (animated)
 }
 
 # Images used inside posts, written as SVG straight into the repo (path relative to repo root).

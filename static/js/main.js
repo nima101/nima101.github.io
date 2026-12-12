@@ -43,8 +43,9 @@
   // ---- Animated covers: play on hover (desktop) or when in view (touch) ----
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = window.matchMedia('(hover: hover)').matches;
+  // reduced motion only stops videos that start on their own (autoplay, scrolling
+  // into view); hovering a card is the reader asking for it, so that still plays
   var play = function (v) {
-    if (reduceMotion) return;
     var p = v.play();
     if (p && p.then) p.then(function () { v.classList.add('is-playing'); }).catch(function () {});
     else v.classList.add('is-playing');
@@ -59,19 +60,21 @@
   var stop = function (v) { pause(v); v.currentTime = 0; };
 
   document.querySelectorAll('.card__video').forEach(function (v) {
-    if (v.hasAttribute('data-autoplay')) {
-      if (reduceMotion) { v.removeAttribute('autoplay'); v.pause(); return; }
+    if (v.hasAttribute('data-autoplay') && !reduceMotion) {
       v.addEventListener('playing', function () { v.classList.add('is-playing'); });
       play(v);
+      // if the browser blocked autoplay (e.g. power saving), hovering starts it
+      v.closest('.feature').addEventListener('mouseenter', function () { if (v.paused) play(v); });
       return;
     }
-    var card = v.closest('.card');
+    if (v.hasAttribute('data-autoplay')) { v.removeAttribute('autoplay'); v.pause(); }
+    var card = v.closest('.card, .feature');
     if (canHover) {
       card.addEventListener('mouseenter', function () { start(v); });
       card.addEventListener('mouseleave', function () { stop(v); });
       card.addEventListener('focusin', function () { start(v); });
       card.addEventListener('focusout', function () { stop(v); });
-    } else if ('IntersectionObserver' in window) {
+    } else if (!reduceMotion && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { e.intersectionRatio > 0.6 ? start(v) : stop(v); });
       }, { threshold: [0, 0.6, 1] }).observe(card);

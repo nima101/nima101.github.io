@@ -3,7 +3,8 @@ layout: post
 title: "Mirrors and Laser Puzzle"
 date:  2022-07-27 00:03:05 +0700
 categories: [puzzle, javascript, simulation]
-image: /static/img/covers/mirrors-laser-puzzle.png
+image: /static/img/covers/mirrors-laser-puzzle.jpg
+video: /static/img/covers/mirrors-laser-puzzle.mp4
 description: "You're in a room of mirrors and someone fires a laser at you. How many blockers do you need to be safe?"
 topic: math
 hide_cover: true
