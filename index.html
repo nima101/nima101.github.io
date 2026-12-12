@@ -10,7 +10,7 @@ layout: default
     <p class="hero__lede">Posts on algorithms, math you can see, systems and ads optimization. Each one solves something and shows it.</p>
   </div>
   {% if fp %}
-  <a class="feature" href="{{ fp.url }}">
+  <a class="feature" href="{{ fp.url }}" aria-label="Featured: {{ fp.title }}" title="{{ fp.title }}">
     <div class="feature__media">
       {% if fp.video %}
         <video class="card__video is-playing" autoplay muted loop playsinline data-autoplay poster="{{ fp.image }}"><source src="{{ fp.video }}" type="video/mp4"></video>
@@ -18,8 +18,6 @@ layout: default
         <img src="{{ fp.image }}" alt="" width="960" height="600">
       {% endif %}
     </div>
-    {% assign ft = site.topics | where: "id", fp.topic | first %}
-    <span class="feature__caption"><strong><span class="sr-only">Featured: </span>{{ fp.title }}</strong><span>{{ ft.short }} · {{ fp.date | date: "%Y" }}</span></span>
   </a>
   {% endif %}
 </section>
