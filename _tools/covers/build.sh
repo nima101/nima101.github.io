@@ -18,6 +18,8 @@ fit()   { echo "color=${2}:s=${CW}x${CH}[bg];[0:v]scale=$(( CW - $1 )):$(( CH - 
 # fill: scale to cover the box and center-crop
 fill()  { echo "color=white:s=${CW}x${CH}[bg];[0:v]scale=$CW:$CH:force_original_aspect_ratio=increase,crop=$CW:$CH[fg];[bg][fg]overlay=shortest=1,setsar=1"; }
 
+# panel: crop the top chart (900x420 at 40,140) of a stacked matplotlib figure, centered on white
+panel() { echo "color=white:s=${CW}x${CH}[bg];[0:v]crop=900:420:40:140[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2:shortest=1,setsar=1"; }
 # invert: dark-background source -> light, keeping hues (white background)
 #   optional $1: a crop applied first, e.g. "crop=iw/2:ih/2:0:0,"
 invert() { echo "color=white:s=${CW}x${CH}[bg];[0:v]${1}negate,hue=h=180,scale=$CW:$CH:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2:shortest=1,setsar=1"; }
@@ -55,14 +57,15 @@ still combination_parity      $I/flip-tri.png                "$(fill)"
 still dft                     $I/dft/s3b.png                 "$(fit 40 white)"
 still dec20a                  $I/dec20a/lca_tree.png         "$(fit 60 white)"
 still sierpinski              $I/sierpinski.png              "$(fit 60 white)"
-still adsopt                  $I/adsopt1/optimal.png         "$(fit 40 white)"
 still auction_pacing          $I/optalloc/auction_pacing.png "$(fit 60 white)"
 still twosat                  $I/twosat/sccs.png             "$(fit 60 white)"
 still kqueue_server           $I/tcp_server.gif              "$(invert 'crop=iw*0.5:iw*0.3125:0:0,')" 30
+still adsopt                  $I/adsopt1/opt_anim.gif        "$(panel)" 1.5
 
 echo "Animated:"
 # fourier_vis: still and video come from _tools/fourier/hello.py (needs numpy + Pillow)
 video physics_sim   $I/physics_sim/spring_pendulum.gif "$(fit 0 white)" 0 10
 video kqueue_server $I/tcp_server.gif                  "$(invert 'crop=iw*0.5:iw*0.3125:0:0,')" 14 14
+video adsopt        $I/adsopt1/opt_anim.gif            "$(panel)" 0 5
 
 rm -rf "$TMP"
