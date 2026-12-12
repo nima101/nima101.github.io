@@ -55,11 +55,11 @@ img, video { max-width: 100%; }
 /* Hero -------------------------------------------------------------------- */
 .hero {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 32px;
-  align-items: end; padding-top: 64px; padding-bottom: 80px;
+  align-items: start; padding-top: 64px; padding-bottom: 80px;
 }
 .hero__text { grid-column: span 7; display: flex; flex-direction: column; gap: 28px; }
 .hero__title {
-  margin: 0; font-size: clamp(56px, 8.2vw, 112px); line-height: 0.9;
+  margin: -0.1em 0 0; font-size: clamp(46px, 6.8vw, 92px); line-height: 0.92; /* -0.1em lines the cap tops up with the image */
   letter-spacing: -0.05em; font-weight: 800;
 }
 .hero__lede { margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5; color: var(--ink-2); }
