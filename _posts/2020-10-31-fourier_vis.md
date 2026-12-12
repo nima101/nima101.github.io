@@ -80,7 +80,7 @@ f(t) &= \cdots + \, c_{\color{magenta}{-2}} \, e^{\color{magenta}{-2} \, 2\pi i 
 \end{equation}
 $$
 
-[Joseph Fourier][jbf] in the 1800s [proved][fit] that it's always possible (under some basic conditions <sup>1</sup>). Let's look at a brief overview of how to do it. Suppose the transform exists and let's try to extract the coefficients $$ c_i $$. Take an integral from $$0$$ to $$1$$ on both sides. Note that for any exponential term, if the power is a multiple of $$2 \pi t$$ and non-zero, as $$ t $$ varies from $$0$$ to $$1$$, it loops around a circle once, twice, thrice, or more. but it is important that it does full loops. so, the average of all these points (aka the integral from $$0$$ to $$1$$) will be zero. The only term that remains non-zero is $$ c_0 $$.
+[Joseph Fourier][jbf] in the 1800s [proved][fit] that it's always possible (under some basic conditions <sup>1</sup>). Let's look at a brief overview of how to do it. Suppose the transform exists and let's try to extract the coefficients $$ c_i $$. Take an integral from $$0$$ to $$1$$ on both sides. Note that for any exponential term, if the power is a multiple of $$2 \pi t$$ and non-zero, as $$ t $$ varies from $$0$$ to $$1$$, it loops around a circle once, twice, thrice, or more. But it is important that it does full loops. So, the average of all these points (aka the integral from $$0$$ to $$1$$) will be zero. The only term that remains non-zero is $$ c_0 $$.
 
 $$
 \begin{equation}
@@ -126,7 +126,7 @@ function c_n(f, n)
 end
 {% endhighlight %}
 
-Once we calculate all $$c_n$$ terms for a given range of $$n$$ (say from $$-10$$ to $$+10$$), we have our fourier transform. Here is the full code (~50 lines):
+Once we calculate all $$c_n$$ terms for a given range of $$n$$ (say from $$-10$$ to $$+10$$), we have our Fourier transform. Here is the full code (~50 lines):
 
 {% highlight julia %}
 using Plots; gr()

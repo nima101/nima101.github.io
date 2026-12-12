@@ -51,7 +51,7 @@ Now, if you try to watch file descriptor `2000`, `select` will loop over fds fro
 <br/>
 
 ### poll
-After the introduction of [select][select] in 1983, [poll][poll] was released in 1986 (and came to libc in linux in 1997) to address the shortcomings of select. poll solved the fd limit of 1024, introduced more flavours of events to watch and slight changes to the timeout in the api, such as using milliseconds instead of microseconds.
+After the introduction of [select][select] in 1983, [poll][poll] was released in 1986 (and came to libc in Linux in 1997) to address the shortcomings of select. poll solved the fd limit of 1024, introduced more flavours of events to watch and slight changes to the timeout in the api, such as using milliseconds instead of microseconds.
 
 You can see that `poll`'s api makes a lot more sense:
 
@@ -69,7 +69,7 @@ struct pollfd {
 };
 {% endhighlight %}
 
-In order to watch fds `777` for read, you can simply do:
+In order to watch fd `777` for read, you can simply do:
 
 {% highlight C %}
 pollfd pfd;
@@ -80,7 +80,7 @@ if (poll(&pfd, 1, -1)) {
 }
 {% endhighlight %}
 
-Although `poll` is an improvement to `select`, it still loops over the all the provided file descriptors hence runs in `O(n)` where `n` is the number of file descriptors we are watching.
+Although `poll` is an improvement to `select`, it still loops over all the provided file descriptors hence runs in `O(n)` where `n` is the number of file descriptors we are watching.
 
 <br/>
 

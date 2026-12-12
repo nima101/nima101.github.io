@@ -32,7 +32,7 @@ def query(x, y):
 
 Preprocessing takes `O(n)` time and we answer every query in `O(1)`. Pretty good!
 
-Now we want to be able to support update queries as well! let's assume updates are done in terms of increments and `add(i, k)` adds value `k` to `a[i]`. Two possible approaches:
+Now we want to be able to support update queries as well! Let's assume updates are done in terms of increments and `add(i, k)` adds value `k` to `a[i]`. Two possible approaches:
 
 1. Update the i-th element (`a[i] += k`) and for each query, iterate over elements in the range in `O(n)`. Let's call this: `<O(1), O(n)>`.
 
@@ -56,7 +56,7 @@ Although Binary Indexed Tree is a tree in concept, they are typically stored as 
 
 ![BIT]({{ site.url }}/static/img/BIT.png){:height="40%" width="40%" .center-image}
 
-A BIT is understood by considering a 1-based array. Each element whose index `i` is a power of 2 contains the sum of the first `i` elements. Each element whose index is not a power of 2 contains the sum of the values since its parent in the tree, and that parent is found by **clearing the least-significant bit** in the index. (note that the `x`-th column from right in the image above corresponds to all indices in the array where the index of the lowest significant bit is `x`)
+A BIT is understood by considering a 1-based array. Each element whose index `i` is a power of 2 contains the sum of the first `i` elements. Each element whose index is not a power of 2 contains the sum of the values since its parent in the tree, and that parent is found by **clearing the least-significant bit** in the index. (note that the `x`-th column from right in the image above corresponds to all indices in the array where the index of the least significant bit is `x`)
 
 In the following sections, we look at each operation separately with an example to clarify how BIT works.
 

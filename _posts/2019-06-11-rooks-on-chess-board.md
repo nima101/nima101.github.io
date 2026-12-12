@@ -10,7 +10,7 @@ topic: algorithms
 
 ### Problem [**ADAROKS2**][problem-link]
 
-How many rooks can you place on a `N x N` chessboard such that no four of them form a rectangle? To be more precise, `100 <= N <= 1000` and we need to place `8 * N` rooks on the board. Below is an example of rooks forming a rectangle.
+How many rooks can you place on an `N x N` chessboard such that no four of them form a rectangle? To be more precise, `100 <= N <= 1000` and we need to place `8 * N` rooks on the board. Below is an example of rooks forming a rectangle.
 
 ![prev]({{ site.url }}/static/img/chess-rooks.png){:height="30%" width="30%" .center-image}
 
@@ -141,7 +141,7 @@ OOOO.....O
 .....OOOO.
 {% endhighlight %}
 
-However, it is not good enough to achieve `8*N` for `N = 100`. Now, what if instead of filling the small diagonal, we let the greedy algorithm run on both small empty squares? However, filling greedy-ly using the code below, actually ends up filling the same diagonal, which is not great.
+However, it is not good enough to achieve `8*N` for `N = 100`. Now, what if instead of filling the small diagonal, we let the greedy algorithm run on both small empty squares? However, filling greedily using the code below, actually ends up filling the same diagonal, which is not great.
 
 {% highlight java %}
 for (int i = 0; i < n; i++) {
@@ -258,7 +258,7 @@ Here is [my code][my-solution] that passed all the tests. The answer for `N = 20
 
 <br/>
 ### Learning
-Greedy solutions are often not ideal since they fall into a very simple local minima. However, combining with divide and conquer can sometimes avoid falling into those local minima's. The key point here is the hierarchical structure in which the greedy approach is applied. Also, in certain cases like this case, it makes more sense to fill greedily from denser areas first.
+Greedy solutions are often not ideal since they fall into a very simple local minimum. However, combining with divide and conquer can sometimes avoid falling into those local minima. The key point here is the hierarchical structure in which the greedy approach is applied. Also, in certain cases like this case, it makes more sense to fill greedily from denser areas first.
 
 [problem-link]: https://www.codechef.com/MAY19A/problems/ADAROKS2
 [my-solution]: https://www.codechef.com/viewsolution/24224964

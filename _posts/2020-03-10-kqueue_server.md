@@ -135,7 +135,7 @@ while (1) {
 }
 {% endhighlight %}
 
-So far, we have registered to receive incoming connections on the main socket. When we receive such event, we [accept()][accept] the connection and store the new socket's fd in our connection pool. We also register for the incoming messages from that client (on the same kqueue). We also send them a welcome message on this new socket!
+So far, we have registered to receive incoming connections on the main socket. When we receive such an event, we [accept()][accept] the connection and store the new socket's fd in our connection pool. We also register for the incoming messages from that client (on the same kqueue). We also send them a welcome message on this new socket!
 
 When a client disconnects, we receive an event where the `EOF` flag is set on the socket. We simply free up that connection in the pool and remove the event from kqueue (via `EV_DELETE`).
 
@@ -301,7 +301,7 @@ int main(int argc, char *argv[]) {
 
 Below is a demo where I run the server on the left and 4 clients on the right.
 
-**Note:** For the client side, I use the linux utility [nc(netcat)][nc]. You can run `nc -l PORT` to listen on a port or run `nc HOST PORT` to connect to a server and send data (once connected, type your msg and press enter to send).
+**Note:** For the client side, I use the Linux utility [nc(netcat)][nc]. You can run `nc -l PORT` to listen on a port or run `nc HOST PORT` to connect to a server and send data (once connected, type your msg and press enter to send).
 
 ![gif]({{ site.url }}/static/img/tcp_server.gif){:height="100%" width="100%"}
 

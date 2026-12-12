@@ -89,7 +89,7 @@ gradient of the objective function. Take a look at this video [Utility Maximizat
 
 
 The Lagrange function is defined by incorporating all constraints into the objective function and assigning a 
-multiplier $$\lambda_j$$ to each constraint $$j$$.
+multiplier $$\lambda_i$$ to each constraint $$i$$.
 
 $$
 \mathcal{L}(x, \lambda) = -\sum_{i=1}^n V_i \sum_{j=1}^{ops} p_{ij} x_{ij} + \sum_i^n \lambda_i \sum_j^{ops} V_i p_
@@ -134,7 +134,7 @@ $$
 \left\{
 \begin{array}{ll}
 f(x) & \text{if } \, \, \forall i \, g_i(x) \leq 0, \\
-\infty & \text{if } \, \, otherwise.
+\infty & \text{otherwise.}
 \end{array}
 \right.
 $$
@@ -249,7 +249,7 @@ $$ \max_{\lambda_i \geq 0} \mathcal{L}(x^*, \lambda) $$
 As we discussed earlier, a key advantage of the Lagrange dual problem is that the dual function is always concave, 
 regardless of the original objective or constraints. This allows us to solve it efficiently using Gradient Ascent 
 by repeating these steps:
-1. start with initial values of $$ {\lambda_0, \lambda_1, ..., \lambda_n} $$
+1. Start with initial values of $$ {\lambda_0, \lambda_1, ..., \lambda_n} $$
 2. Compute the partial derivative with respect to each $$ \lambda_i $$
 3. Update values of $$ \lambda_i $$ towards the gradient using: $$ \lambda_{i} = \lambda_{i} - \eta \left(\frac{\partial \mathcal{L}(x^*, \lambda)}{\partial \lambda_i} \right) $$
 
@@ -333,7 +333,7 @@ for i in range(500):
 
 <br/>
 
-Note that each ad values an opportunity differently (a value derived from an ML model), so values for ad1 is shown 
+Note that each ad values an opportunity differently (a value derived from an ML model), so values for ad1 are shown 
 in blue and for ad2 in green.
 
 ![]({{site.url}}/static/img/optalloc/ops.png){:height="90%" width="90%"}

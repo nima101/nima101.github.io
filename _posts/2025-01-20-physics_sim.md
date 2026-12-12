@@ -63,7 +63,7 @@ We can use the polar coordinate system and represent the state of the pendulum a
 - $$m$$: The mass of the object hanging from the pendulum
 - $$L$$: The length of the pendulum, which is constant in our simulation
 
-We can write the cartesian coordinates of the pendulum object as:
+We can write the Cartesian coordinates of the pendulum object as:
 
 $$
 \begin{equation}
@@ -98,7 +98,7 @@ $$
 T &= \frac{1}{2}m\nu^2 \\ \\
 \nu^2 &= \dot x_m^2 + \dot y_m^2 \\
 &= (L \dot{\theta} \cos \theta)^2 + (L \dot{\theta} \sin \theta)^2 \\
-&= (L \dot{\theta})^2 (\cos^2\theta + sin^2 \theta) \\
+&= (L \dot{\theta})^2 (\cos^2\theta + \sin^2 \theta) \\
 &= L^2 \dot\theta^2 \\ 
 \end{aligned}
 \end{equation}
@@ -253,7 +253,7 @@ Result:
 
 
 #### Simulation using Scipy
-Given the results of the ODE that we calculated as $$\ddot\theta = -\frac{g\sin\theta}{L}$$, we can let the python library [scipy](https://docs.scipy.org/doc/scipy/index.html) help us with the numerical simulation. In particular, we will leverage the library [`scipy.integrate.solve_ivp`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
+Given the results of the ODE that we calculated as $$\ddot\theta = -\frac{g\sin\theta}{L}$$, we can let the Python library [scipy](https://docs.scipy.org/doc/scipy/index.html) help us with the numerical simulation. In particular, we will leverage the library [`scipy.integrate.solve_ivp`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 
 {% highlight python %}
 import math
@@ -313,7 +313,7 @@ HTML(ani.to_html5_video())
 <br/>
 
 ### Solving the ODE
-As you have noticed, the step 3 of the lagrangian was not very easy. So, let's leverage the symbolic math library [`sympy`](https://www.sympy.org/en/index.html) for that:
+As you have noticed, step 3 of the Lagrangian was not very easy. So, let's leverage the symbolic math library [`sympy`](https://www.sympy.org/en/index.html) for that:
 
 {% highlight python %}
 from sympy import *
@@ -377,7 +377,7 @@ Now, let's use everything we have learned so far to simulate a spring pendulum!
 
 Suppose the spring has a natural length of `L0` (with no weight attached) and at any point in time, it can be expanded by `L1` due to forces. The total length of the pendulum at any point in time would be: `L = L0 + L1`
 
-We can write the cartesian coordinates of the pendulum object as:
+We can write the Cartesian coordinates of the pendulum object as:
 
 $$
 \begin{equation}
