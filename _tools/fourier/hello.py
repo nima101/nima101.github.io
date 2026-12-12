@@ -42,7 +42,7 @@ TRACE = (226, 104, 64)
 ARROW = (46, 160, 67)
 GRID = (236, 238, 242)
 AXIS = (196, 200, 208)
-ORBIT = (198, 202, 210)  # circles traced by the arrow tips
+ORBIT = (176, 182, 193)  # circles traced by the arrow tips
 
 
 # ---- input curve -------------------------------------------------------------
@@ -144,7 +144,7 @@ def render(canvas, trace, chain, trace_w, grid_step=50):
     for i in np.nonzero(seg >= 3 * unit)[0]:
         r = seg[i]
         d.ellipse([cx[i] - r, cy[i] - r, cx[i] + r, cy[i] + r], outline=ORBIT,
-                  width=max(1, int(round(1.2 * unit))))
+                  width=max(1, int(round(1.4 * unit))))
 
     # the drawn curve so far
     if len(trace) > 1:
@@ -161,8 +161,8 @@ def render(canvas, trace, chain, trace_w, grid_step=50):
         if L < 0.6 * SS:
             continue
         Lu = L / unit                        # length in GIF pixels
-        width = np.clip(0.9 + 0.022 * Lu, 0.9, 3.4) * unit
-        head = min(0.32 * L, np.clip(4 + 0.09 * Lu, 4, 15) * unit)
+        width = np.clip(1.2 + 0.032 * Lu, 1.2, 4.8) * unit
+        head = min(0.38 * L, np.clip(5.5 + 0.13 * Lu, 5.5, 21) * unit)
         ux, uy = (bx - ax) / L, (by - ay) / L
         # shaft stops at the base of the head so the tip stays sharp
         sx, sy = bx - ux * head * 0.8, by - uy * head * 0.8
