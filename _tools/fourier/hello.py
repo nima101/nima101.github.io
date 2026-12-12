@@ -42,20 +42,42 @@ TRACE = (226, 104, 64)
 ARROW = (46, 160, 67)
 GRID = (236, 238, 242)
 AXIS = (196, 200, 208)
-ORBIT = (206, 210, 216)  # path of the first arrow's tip
+ORBIT = (218, 221, 227)  # circles traced by the arrow tips
 
 
 # ---- input curve -------------------------------------------------------------
 
+CUSP = (16, 17)    # the sharp turn at the bottom of the "h": kept sharp
+
+
+def taubin(z, pinned, iterations=4, lam=0.5, mu=-0.53):
+    """Smooth out tracing noise without shrinking the shape (Taubin smoothing)."""
+    z = z.copy()
+    for _ in range(iterations):
+        for f in (lam, mu):
+            lap = np.zeros_like(z)
+            lap[1:-1] = (z[:-2] + z[2:]) / 2 - z[1:-1]
+            lap[list(pinned)] = 0
+            z = z + f * lap
+    return z
+
+
+def chaikin(z, rounds):
+    """Round off the corners of a polyline (Chaikin corner cutting), keeping its ends."""
+    for _ in range(rounds):
+        a, b = z[:-1], z[1:]
+        cut = np.empty(2 * len(a), complex)
+        cut[0::2] = 0.75 * a + 0.25 * b
+        cut[1::2] = 0.25 * a + 0.75 * b
+        z = np.concatenate([[z[0]], cut, [z[-1]]])
+    return z
+
+
 def load_points():
     pts = np.loadtxt(os.path.join(HERE, "hello_points.txt"))
     z = pts[:, 0] + 1j * pts[:, 1]
-    # one round of Chaikin smoothing: softens the corners of the hand-drawn polyline
-    a, b = z[:-1], z[1:]
-    smooth = np.empty(2 * len(a), complex)
-    smooth[0::2] = 0.75 * a + 0.25 * b
-    smooth[1::2] = 0.25 * a + 0.75 * b
-    z = np.concatenate([[z[0]], smooth, [z[-1]]])
+    z = taubin(z, pinned={0, len(z) - 1, *CUSP})
+    z = chaikin(z, 3)
     return np.concatenate([z, [z[0]]])          # close the loop
 
 
@@ -115,12 +137,14 @@ def render(canvas, trace, chain, grid_step=50):
         _, y = canvas.px(complex(0, g))
         d.line([(0, y), (W, y)], fill=AXIS if g == 0 else GRID, width=SS)
 
-    # the circle the first arrow's tip travels on
-    seg = np.abs(np.diff(chain))
-    i = int(np.argmax(seg > 0))              # first non-zero arrow (c_0 is zeroed)
-    r = seg[i] * canvas.k * SS
-    ox, oy = canvas.px(chain[i])
-    d.ellipse([ox - r, oy - r, ox + r, oy + r], outline=ORBIT, width=int(1.3 * SS))
+    # each arrow's tip travels on a circle around its tail (tiny ones skipped)
+    unit = canvas.w / 660 * SS              # 1 px of the post GIF, at this size
+    seg = np.abs(np.diff(chain)) * canvas.k * SS
+    cx, cy = canvas.px(chain)
+    for i in np.nonzero(seg >= 3 * unit)[0]:
+        r = seg[i]
+        d.ellipse([cx[i] - r, cy[i] - r, cx[i] + r, cy[i] + r], outline=ORBIT,
+                  width=max(1, int(round(1.2 * unit))))
 
     # the drawn curve so far
     if len(trace) > 1:
@@ -191,8 +215,8 @@ def main():
         gif = os.path.join(ROOT, "static/img/fourier/hello_600.gif")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30",
                         "-i", f"{tmp}/p%04d.png", "-filter_complex",
-                        "split[a][b];[a]palettegen=max_colors=16:stats_mode=full[p];"
-                        "[b][p]paletteuse=dither=none", "-loop", "0", gif], check=True)
+                        "fps=20,split[a][b];[a]palettegen=max_colors=16:stats_mode=full[p];"
+                        "[b][p]paletteuse=dither=none:diff_mode=rectangle", "-loop", "0", gif], check=True)
         print("  " + os.path.relpath(gif, ROOT))
 
         # cover: 960x600 (16:10), same frames laid out for the card
