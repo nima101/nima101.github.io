@@ -119,20 +119,26 @@ def render(canvas, trace, chain, grid_step=50):
         x, y = canvas.px(trace)
         d.line(list(zip(x, y)), fill=TRACE, width=int(2.4 * SS), joint="curve")
 
-    # the vectors, tip to tail, with small arrowheads
+    # the vectors, tip to tail; longer vectors get thicker shafts and bigger
+    # filled arrowheads. Drawn smallest first, so the big ones stay on top.
     x, y = canvas.px(chain)
-    for i in range(len(chain) - 1):
+    unit = canvas.w / 660 * SS              # 1 px of the post GIF, at this size
+    for i in reversed(range(len(chain) - 1)):
         ax, ay, bx, by = x[i], y[i], x[i + 1], y[i + 1]
         L = np.hypot(bx - ax, by - ay)
         if L < 0.6 * SS:
             continue
-        d.line([(ax, ay), (bx, by)], fill=ARROW, width=int(1.2 * SS))
-        head = min(0.28 * L, 7 * SS)
-        ang = np.arctan2(by - ay, bx - ax)
-        for s in (-1, 1):
-            a = ang + np.pi + s * 0.45
-            d.line([(bx, by), (bx + head * np.cos(a), by + head * np.sin(a))],
-                   fill=ARROW, width=int(1.2 * SS))
+        Lu = L / unit                        # length in GIF pixels
+        width = np.clip(0.9 + 0.022 * Lu, 0.9, 3.4) * unit
+        head = min(0.32 * L, np.clip(4 + 0.09 * Lu, 4, 15) * unit)
+        ux, uy = (bx - ax) / L, (by - ay) / L
+        # shaft stops at the base of the head so the tip stays sharp
+        sx, sy = bx - ux * head * 0.8, by - uy * head * 0.8
+        d.line([(ax, ay), (sx, sy)], fill=ARROW, width=max(1, int(round(width))))
+        hw = head * 0.42
+        d.polygon([(bx, by),
+                   (bx - ux * head - uy * hw, by - uy * head + ux * hw),
+                   (bx - ux * head + uy * hw, by - uy * head - ux * hw)], fill=ARROW)
     return im.resize((canvas.w, canvas.h), Image.LANCZOS)
 
 
