@@ -17,10 +17,9 @@ layout: default
       {% else %}
         <img src="{{ fp.image }}" alt="" width="960" height="600">
       {% endif %}
-      <span class="pill"><span class="dot"></span>Featured</span>
     </div>
     {% assign ft = site.topics | where: "id", fp.topic | first %}
-    <span class="feature__caption"><strong>{{ fp.title }}</strong><span>{{ ft.short }} · {{ fp.date | date: "%Y" }}</span></span>
+    <span class="feature__caption"><strong><span class="sr-only">Featured: </span>{{ fp.title }}</strong><span>{{ ft.short }} · {{ fp.date | date: "%Y" }}</span></span>
   </a>
   {% endif %}
 </section>
