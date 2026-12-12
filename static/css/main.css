@@ -236,13 +236,13 @@ img, video { max-width: 100%; }
 .pager__item strong { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
 .pager__item--next { text-align: right; grid-column: 2; }
 
-.related { padding-top: 56px; }
+.related { padding-top: 48px; }
 .related .section-title { margin-bottom: 24px; padding-top: 16px; border-top: 1.5px solid var(--ink); }
 /* End of article: tags + share */
 .article__end { margin-top: 40px; }
 .end-row {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
-  padding: 14px 0; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line);
+  padding: 14px 0 0; border-top: 1px solid var(--line);
 }
 .end-row .share { margin-left: auto; }
 
