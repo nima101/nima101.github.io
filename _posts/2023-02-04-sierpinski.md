@@ -4,6 +4,7 @@ title: "Sierpiński triangle"
 date:  2023-02-04 00:25:23 +0700
 categories: [random, chaos-game, javascript, simulation]
 image: /static/img/covers/sierpinski.jpg
+video: /static/img/covers/sierpinski.mp4
 description: "Roll a die, jump halfway to a vertex, repeat. The Sierpiński triangle emerges from pure randomness."
 topic: math
 ---

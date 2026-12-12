@@ -35,7 +35,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 
 N_VECTORS = 600
 FRAMES = 210          # frames while the word is drawn
-HOLD = 45             # extra frames showing the finished word
+HOLD = 12             # extra frames (0.4 s) showing the finished word
 SS = 3                # supersampling for anti-aliasing
 
 TRACE = (226, 104, 64)

@@ -56,7 +56,7 @@ still tetration_fractal       $I/tetfrac/tet4.png            "$(keyblack)"
 still combination_parity      $I/flip-tri.png                "$(fill)"
 still dft                     $I/dft/s3b.png                 "$(fit 40 white)"
 still dec20a                  $I/dec20a/lca_tree.png         "$(fit 60 white)"
-still sierpinski              $I/sierpinski.png              "$(fit 60 white)"
+# sierpinski still and video: _tools/covers/sierpinski_anim.py (needs numpy, Pillow)
 still auction_pacing          $I/optalloc/auction_pacing.png "$(fit 60 white)"
 still kqueue_server           $I/tcp_server.gif              "$(invert 'crop=iw*0.5:iw*0.3125:0:0,')" 30
 still adsopt                  $I/adsopt1/opt_anim.gif        "$(panel)" 1.5
