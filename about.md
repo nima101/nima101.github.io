@@ -8,6 +8,6 @@ permalink: /about/
 
 I am a software engineer with a passion for algorithms, operating systems, math and elegant code.
 
-I’ve built ads systems at Meta, Snap, Nextdoor, and Discord. If you’re building in that space, I’m open to advising.
+I’ve built ads systems at Meta, Snap, Nextdoor, and Discord. If you’re building in that space, I’m happy to chat.
 
 Find me on [GitHub](https://github.com/nima101).
