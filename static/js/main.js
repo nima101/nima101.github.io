@@ -50,6 +50,13 @@
     else v.classList.add('is-playing');
   };
   var pause = function (v) { v.pause(); v.classList.remove('is-playing'); };
+  // hover/scroll videos always start from the beginning, and rewind when stopped
+  var start = function (v) {
+    if (!v.paused) return;                 // e.g. focusin right after mouseenter
+    v.currentTime = 0;
+    play(v);
+  };
+  var stop = function (v) { pause(v); v.currentTime = 0; };
 
   document.querySelectorAll('.card__video').forEach(function (v) {
     if (v.hasAttribute('data-autoplay')) {
@@ -60,15 +67,22 @@
     }
     var card = v.closest('.card');
     if (canHover) {
-      card.addEventListener('mouseenter', function () { play(v); });
-      card.addEventListener('mouseleave', function () { pause(v); });
-      card.addEventListener('focusin', function () { play(v); });
-      card.addEventListener('focusout', function () { pause(v); });
+      card.addEventListener('mouseenter', function () { start(v); });
+      card.addEventListener('mouseleave', function () { stop(v); });
+      card.addEventListener('focusin', function () { start(v); });
+      card.addEventListener('focusout', function () { stop(v); });
     } else if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { e.intersectionRatio > 0.6 ? play(v) : pause(v); });
+        entries.forEach(function (e) { e.intersectionRatio > 0.6 ? start(v) : stop(v); });
       }, { threshold: [0, 0.6, 1] }).observe(card);
     }
+  });
+
+  // coming back with the Back button restores the page as it was (bfcache):
+  // reset the hover videos so the next hover starts over
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    document.querySelectorAll('.card__video:not([data-autoplay])').forEach(stop);
   });
 
   if (reduceMotion) {
