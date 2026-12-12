@@ -120,7 +120,7 @@ class Canvas:
         return x * SS, y * SS
 
 
-def render(canvas, trace, chain, grid_step=50):
+def render(canvas, trace, chain, trace_w, grid_step=50):
     W, H = canvas.w * SS, canvas.h * SS
     im = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(im)
@@ -149,7 +149,7 @@ def render(canvas, trace, chain, grid_step=50):
     # the drawn curve so far
     if len(trace) > 1:
         x, y = canvas.px(trace)
-        d.line(list(zip(x, y)), fill=TRACE, width=int(2.4 * SS), joint="curve")
+        d.line(list(zip(x, y)), fill=TRACE, width=int(round(trace_w * SS)), joint="curve")
 
     # the vectors, tip to tail; longer vectors get thicker shafts and bigger
     # filled arrowheads. Drawn smallest first, so the big ones stay on top.
@@ -201,16 +201,16 @@ def main():
     X, Y = np.abs(allz.real).max(), np.abs(allz.imag).max()
     bounds = (-X, X, -Y, Y)                                     # origin in the middle
 
-    def frames(w, h, pad):
+    def frames(w, h, pad, trace_w):
         cv = Canvas(w, h, bounds, pad)
         for i in range(FRAMES + HOLD):
             t = ts[min(i, FRAMES - 1)]
             upto = int(np.searchsorted(tf, t, side="right"))
-            yield render(cv, np.append(zf[:upto], chain_at(t)[-1]), chain_at(t))
+            yield render(cv, np.append(zf[:upto], chain_at(t)[-1]), chain_at(t), trace_w)
 
     with tempfile.TemporaryDirectory() as tmp:
         # post GIF: 3:2
-        for i, im in enumerate(frames(660, 440, 22)):
+        for i, im in enumerate(frames(660, 440, 22, trace_w=2.4)):
             im.save(f"{tmp}/p{i:04d}.png")
         gif = os.path.join(ROOT, "static/img/fourier/hello_600.gif")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30",
@@ -220,7 +220,8 @@ def main():
         print("  " + os.path.relpath(gif, ROOT))
 
         # cover: 960x600 (16:10), same frames laid out for the card
-        for i, im in enumerate(frames(960, 600, 40)):
+        # shown small on the home page, so the word is drawn bolder
+        for i, im in enumerate(frames(960, 600, 40, trace_w=5.5)):
             im.save(f"{tmp}/c{i:04d}.png")
         mp4 = os.path.join(ROOT, "static/img/covers/fourier_vis.mp4")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30",
