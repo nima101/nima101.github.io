@@ -3,6 +3,10 @@ layout: post
 title: "Physics Simulation"
 date:  2025-04-26 14:02:13 +0700
 categories: [math, algorithm, physics, simulation]
+image: /static/img/covers/physics_sim.png
+video: /static/img/covers/physics_sim.mp4
+description: "Simulating pendulums from scratch in Python with Lagrangian mechanics and ODE solvers."
+topic: math
 ---
 
 ## Motivation

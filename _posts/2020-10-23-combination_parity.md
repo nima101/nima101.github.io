@@ -3,6 +3,9 @@ layout: post
 title: "C(n, k) mod 2"
 date:  2020-10-23 18:45:28 +0700
 categories: [math, bits, fractal, algorithm, problems]
+image: /static/img/covers/combination_parity.jpg
+description: "Computing C(n, k) mod 2 from O(n·k) down to O(1), and the Sierpiński triangle hiding in Pascal's triangle."
+topic: algorithms
 ---
 
 ### Problem

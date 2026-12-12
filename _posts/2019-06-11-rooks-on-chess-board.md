@@ -3,6 +3,9 @@ layout: post
 title: "Rooks on Chessboard"
 date:  2019-06-11 00:33:47 +0700
 categories: [recursion, heuristic, problems, divide-and-conquer]
+image: /static/img/covers/rooks-on-chess-board.jpg
+description: "Place 8N rooks on an N×N board so that no four form a rectangle: heuristics, recursion and divide-and-conquer."
+topic: algorithms
 ---
 
 ### Problem [**ADAROKS2**][problem-link]

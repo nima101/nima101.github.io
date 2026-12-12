@@ -3,6 +3,9 @@ layout: post
 title: "I/O Multiplexing (select vs. poll vs. epoll/kqueue)"
 date:  2020-03-06 15:15:33 +0700
 categories: [C, select, poll, kqueue, network, learning, linux, kernel]
+image: /static/img/covers/io_multiplexing.png
+description: "How select, poll and epoll/kqueue watch thousands of sockets, and why select can quietly corrupt your stack."
+topic: systems
 ---
 
 > I/O multiplexing refers to the concept of processing multiple input/output events from a single event loop, with system calls like poll and select (Unix). --[Wikipedia][wiki-io]

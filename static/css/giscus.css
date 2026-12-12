@@ -1,0 +1,40 @@
+/* Custom giscus theme: the stock light theme, tightened and matched to the site.
+   Loaded inside the giscus iframe via data-theme="<absolute url to this file>". */
+@import url("https://giscus.app/themes/light.css");
+
+main {
+  --color-accent-fg: #1f5bff;
+  --color-accent-emphasis: #1f5bff;
+  --color-accent-muted: rgba(31, 91, 255, .35);
+  --color-accent-subtle: #eef3ff;
+  --color-btn-primary-bg: #0f0f0f;
+  --color-btn-primary-hover-bg: #1f5bff;
+  --color-btn-primary-border: #0f0f0f;
+  --color-border-default: #e5e5e5;
+  --color-border-muted: #ececec;
+  --color-canvas-subtle: #fafafa;
+  --color-fg-default: #262626;
+  --color-fg-muted: #6b6b6b;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+}
+
+/* Reactions: first thing in the widget, kept compact */
+.gsc-reactions { margin-bottom: 10px; }
+.gsc-reactions-count { font-size: 14px; font-weight: 600; }
+.gsc-direct-reaction-buttons { justify-content: flex-start; }
+
+/* Header ("N comments · Oldest / Newest") */
+.gsc-header { padding-bottom: 6px; margin-bottom: 8px; }
+.gsc-left-header h4 { font-size: 13px; font-weight: 600; }
+
+/* Comment box: smaller, rounder, flatter */
+.gsc-comment-box { border-radius: 10px; }
+.gsc-comment-box-tabs { padding-top: 4px; }
+.gsc-comment-box-textarea { min-height: 72px !important; font-size: 14px; }
+.gsc-comment-box-bottom { padding: 6px 8px; }
+
+/* Comments list */
+.gsc-timeline { margin-top: 8px; }
+.gsc-comment { border-radius: 10px; }
+.gsc-comment-content { font-size: 14px; }

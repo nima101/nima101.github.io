@@ -3,6 +3,9 @@ layout: post
 title: "Suffix Arrays"
 date:  2019-04-14 16:37:14 +0700
 categories: [algorithm, strings, dp]
+image: /static/img/covers/suffix-arrays.png
+description: "Sort every suffix of a string by repeatedly doubling the compared prefix length."
+topic: algorithms
 ---
 
 ### Introduction

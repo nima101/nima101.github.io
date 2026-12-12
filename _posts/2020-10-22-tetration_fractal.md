@@ -3,6 +3,9 @@ layout: post
 title: "Tetration Fractal"
 date:  2020-10-22 09:42:41 +0700
 categories: [fractal, math, julia]
+image: /static/img/covers/tetration_fractal.jpg
+description: "Which complex numbers make an infinite power tower z^z^z^… converge? Visualized in Julia."
+topic: math
 ---
 
 ### Background

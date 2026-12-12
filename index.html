@@ -1,49 +1,48 @@
 ---
 layout: default
 ---
+{% assign visible = site.posts | where_exp: "p", "p.hidden != true" %}
+{% assign fp = site.posts | where: "slug", site.featured.first | first %}
 
-<div id="home">
-  <a href="fourier_vis">
-    <img src="static/img/fourier/hello_600.gif" height="175">
+<section class="hero wrap">
+  <div class="hero__text">
+    <h1 class="hero__title">Problems and Algorithms<span class="accent">.</span></h1>
+    <p class="hero__lede">Essays on algorithms, math you can see, systems and ads optimization. Each one solves something, shows it, and ships the code.</p>
+  </div>
+  {% if fp %}
+  <a class="feature" href="{{ fp.url }}">
+    <div class="feature__media">
+      {% if fp.video %}
+        <video class="card__video is-playing" autoplay muted loop playsinline data-autoplay poster="{{ fp.image }}"><source src="{{ fp.video }}" type="video/mp4"></video>
+      {% else %}
+        <img src="{{ fp.image }}" alt="" width="960" height="600">
+      {% endif %}
+      <span class="pill"><span class="dot"></span>Featured</span>
+    </div>
+    {% assign ft = site.topics | where: "id", fp.topic | first %}
+    <span class="feature__caption"><strong>{{ fp.title }}</strong><span>{{ ft.short }} · {{ fp.date | date: "%Y" }}</span></span>
   </a>
-  <h1>{{ site.title }}</h1>
-  <hr />
-  <ol class="posts">
-    {% for post in paginator.posts %}
-    {% if post.hidden != true %}
-      <li><a href="{{ post.url }}">{{ post.title }}</a> &raquo; <i><span>{{ post.date | date_to_string }}</span></i></li>
-    {% endif %}
-    {% endfor %}
-  </ol>
-
-  <!-- Pagination links -->
-  {% if paginator.total_pages > 1 %}
-    <ul class="pagination pagination-sm">
-      {% if paginator.previous_page %}
-        <li><a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&laquo;</a></li>
-      {% else %}
-        <li class="disabled"><span aria-hidden="true">&laquo;</span></li>
-      {% endif %}
-
-      <li><a href="/">First</a></li>
-
-      {% for page in (1..paginator.total_pages) %}
-        {% if page == paginator.page %}
-          <li class="active"><a>{{ page }}<span class="sr-only">(current)</span></a></li>
-        {% elsif page == 1 %}
-          <li><a href="/">{{ page }}</a></li>
-        {% else %}
-          <li><a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', page }}">{{ page }}</a></li>
-        {% endif %}
-      {% endfor %}
-
-      <li><a href="/page/{{ paginator.total_pages }}/">Last</a></li>
-
-      {% if paginator.next_page %}
-        <li><a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">&raquo;</a></li>
-      {% else %}
-        <li class="disabled"><span>&raquo;</span></li>
-      {% endif %}
-    </ul>
   {% endif %}
-</div><!-- end #home -->
+</section>
+
+<section id="posts" class="index wrap">
+  <div class="index__bar">
+    <h2 class="index__title">Index</h2>
+    <div class="filters" aria-label="Filter by topic">
+      <button class="filter is-active" data-filter="all">All <span>{{ visible | size }}</span></button>
+      {% for t in site.topics %}
+        {% assign tc = visible | where: "topic", t.id | size %}
+        <button class="filter" data-filter="{{ t.id }}">{{ t.short }} <span>{{ tc }}</span></button>
+      {% endfor %}
+    </div>
+    <label class="search-label">Search <input class="search" id="search" type="search" aria-label="Search posts"></label>
+  </div>
+
+  <div class="grid" id="grid">
+    {% for post in visible %}
+      {% assign n = visible.size | minus: forloop.index0 %}
+      {% include post-card.html post=post n=n %}
+    {% endfor %}
+  </div>
+  <p class="empty" id="empty" hidden>No posts match that search.</p>
+</section>

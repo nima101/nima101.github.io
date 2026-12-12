@@ -1,0 +1,32 @@
+{% comment %}
+  A post card: title, description, tags, then the image.
+  Params: post (required), n (optional post number), variant ("compact" or none).
+{% endcomment %}
+{% assign p = include.post %}
+{% assign topic = site.topics | where: "id", p.topic | first %}
+<article class="card{% if include.variant %} card--{{ include.variant }}{% endif %}"
+         data-topic="{{ p.topic }}"
+         data-search="{{ p.title | downcase | escape }} {{ p.description | downcase | escape }} {{ p.categories | join: ' ' | downcase }}">
+  <a class="card__link" href="{{ p.url }}">
+    <span class="card__meta">
+      <span>{% if include.n %}{{ include.n | prepend: '00' | slice: -3, 3 }} — {% endif %}{{ topic.short | default: topic.name }}</span>
+      <span>{{ p.date | date: "%b %Y" }}</span>
+    </span>
+    <h3 class="card__title">{{ p.title }}</h3>
+    {% if p.description and include.variant != "compact" %}<p class="card__desc">{{ p.description }}</p>{% endif %}
+    {% if p.categories.size > 0 %}
+      <span class="card__tags">{% for c in p.categories limit: 4 %}<span>#{{ c | downcase }}</span>{% endfor %}</span>
+    {% endif %}
+    <div class="card__media">
+      {% if p.image %}
+        <img src="{{ p.image }}" alt="" loading="lazy" width="960" height="600">
+      {% else %}
+        <div class="card__placeholder"><span>{{ p.title | slice: 0 }}</span></div>
+      {% endif %}
+      {% if p.video %}
+        <video class="card__video" muted loop playsinline preload="none" poster="{{ p.image }}"><source src="{{ p.video }}" type="video/mp4"></video>
+        <span class="pill pill--corner"><span class="dot"></span>Animated</span>
+      {% endif %}
+    </div>
+  </a>
+</article>

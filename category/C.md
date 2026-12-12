@@ -1,6 +1,6 @@
 ---
 layout: posts_by_category
-categories: c
-title: c
+categories: C
+title: C
 permalink: /category/c
 ---
