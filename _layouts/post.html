@@ -26,16 +26,13 @@ layout: default
   <div class="content wrap wrap--narrow">
     <div class="post">{{ content }}</div>
 
-    <footer class="article__end">
-      <div class="end-row">
-        {% if page.categories.size > 0 %}
-          <div class="tags">
-            {% for category in page.categories %}<a class="tag" href="/category/{{ category | downcase }}">#{{ category }}</a>{% endfor %}
-          </div>
-        {% endif %}
-        {% include share-page.html %}
-      </div>
-    </footer>
+    {% if page.categories.size > 0 %}
+      <footer class="article__end">
+        <div class="tags">
+          {% for category in page.categories %}<a class="tag" href="/category/{{ category | downcase }}">#{{ category }}</a>{% endfor %}
+        </div>
+      </footer>
+    {% endif %}
   </div>
 </article>
 
@@ -66,11 +63,8 @@ layout: default
   {% endif %}
 </nav>
 
-<section id="comments" class="comments wrap wrap--narrow" aria-labelledby="comments-title">
-  <div class="comments__head">
-    <h2 id="comments-title" class="comments__title">Comments<span class="comments__count" data-comment-count hidden></span></h2>
-    <span class="comments__hint">React or comment with your GitHub account</span>
-  </div>
+<section id="comments" class="comments wrap wrap--narrow" aria-label="Share, reactions and comments">
+  {% include share-page.html %}
   <script src="https://giscus.app/client.js"
           data-repo="nima101/blog-comments"
           data-repo-id="R_kgDOP-AWdg"
@@ -79,7 +73,7 @@ layout: default
           data-mapping="pathname"
           data-strict="0"
           data-reactions-enabled="1"
-          data-emit-metadata="1"
+          data-emit-metadata="0"
           data-input-position="top"
           data-theme="{% if jekyll.environment == 'production' %}{{ '/static/css/giscus.css' | absolute_url }}{% else %}light{% endif %}"
           data-lang="en"

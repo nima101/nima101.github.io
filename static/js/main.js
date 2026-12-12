@@ -93,16 +93,4 @@
     });
   });
 
-  // ---- Comment count in the "Comments" heading (from giscus metadata) -----
-  if (document.getElementById('comments')) {
-    window.addEventListener('message', function (e) {
-      if (e.origin !== 'https://giscus.app' || !e.data || !e.data.giscus) return;
-      var d = e.data.giscus.discussion;
-      var n = d ? (d.totalCommentCount || 0) + (d.totalReplyCount || 0) : 0;
-      document.querySelectorAll('[data-comment-count]').forEach(function (el) {
-        el.textContent = n ? n : '';
-        el.hidden = !n;
-      });
-    });
-  }
 })();

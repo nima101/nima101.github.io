@@ -238,20 +238,12 @@ img, video { max-width: 100%; }
 
 .related { padding-top: 48px; }
 .related .section-title { margin-bottom: 24px; padding-top: 16px; border-top: 1.5px solid var(--ink); }
-/* End of article: tags + share */
-.article__end { margin-top: 40px; }
-.end-row {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
-  padding: 14px 0 0; border-top: 1px solid var(--line);
-}
-.end-row .share { margin-left: auto; }
+/* End of article: tags */
+.article__end { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); }
 
 /* Comments: compact, last on the page */
 .comments { padding-top: 56px; padding-bottom: 48px; scroll-margin-top: 16px; }
-.comments__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-top: 14px; border-top: 1.5px solid var(--ink); margin-bottom: 14px; }
-.comments__title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-.comments__count { margin-left: 8px; font-weight: 500; color: var(--muted); }
-.comments__hint { font-size: 13px; color: var(--muted); }
+.comments > .share { padding-top: 14px; margin-bottom: 18px; border-top: 1.5px solid var(--ink); }
 
 .about-avatar { border-radius: 50%; float: right; margin: 0 0 16px 24px; }
 
